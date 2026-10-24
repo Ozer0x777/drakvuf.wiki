@@ -84,6 +84,17 @@ python3 ~/drakvuf/volatility3/volatility3/framework/symbols/windows/pdbconv.py -
 sudo mv windows11.json /root
 ```
 
+For reference, these are the kernels and PDB GUIDs of the installation media used for this page, which is what `vmi-win-guid` reports right after the installation (any cumulative update changes them, so regenerate the profile after updating the guest):
+
+| Build | Kernel | PDB GUID |
+|---|---|---|
+| 21H2 (22000) | 10.0.22000.318 | 32c1a669d5ffefd41091f636cfdb6e991 |
+| 22H2 (22621) | 10.0.22621.382 | ee6818ebc82f1f08ba8ebb2fd12196c01 |
+| 23H2 (22631) | 10.0.22621.2428 | cf32de2e4a334c7c06fb63fcb6fafb5c1 |
+| 24H2 (26100) | 10.0.26100.1742 | 953a8de880b0818c32da2dec1d79c2d91 |
+| 25H2 (26200) | 10.0.26100.6584 | e6426a07c26e66f8eb8594621a7b273b1 |
+| 26H1 Insider (28000) | 10.0.28000.1340 | 2aa0cf6279496ee75596000966386c6e1 |
+
 If you would rather get the GUID from the disk with `tools/pdbguid.py`, note that on 24H2 and later media `ntoskrnl.exe` is often stored with Windows system compression (CompactOS), which `ntfs-3g` cannot read ("unsupported reparse tag"). Using `vmi-win-guid` on the running domain avoids the problem.
 
 Notes
